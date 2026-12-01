@@ -14,9 +14,9 @@ export default function LoginScreen() {
   const handleLogin = () => {
     // Mode démo : redirection directe selon le rôle choisi
     if (role === 'client') {
-      router.replace('/(client)/(tabs)/index');
+      router.replace('/(client)/(tabs)' as any);
     } else {
-      router.replace('/(repairer)/index');
+      router.replace('/(repairer)/(tabs)' as any);
     }
   };
 

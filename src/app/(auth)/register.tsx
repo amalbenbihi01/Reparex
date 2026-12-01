@@ -16,9 +16,9 @@ export default function RegisterScreen() {
   const handleRegister = () => {
     // Mode démo : validation visuelle et redirection vers l'espace approprié
     if (role === 'client') {
-      router.replace('/(client)/(tabs)/index');
+      router.replace('/(client)/(tabs)' as any);
     } else {
-      router.replace('/(repairer)/index');
+      router.replace('/(repairer)/(tabs)' as any);
     }
   };
 

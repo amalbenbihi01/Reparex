@@ -6,6 +6,10 @@ export default function RepairerLayout() {
       screenOptions={{
         headerShown: false,
       }}
-    />
+    >
+      <Stack.Screen name="(tabs)" />
+      <Stack.Screen name="request/[id]" />
+      <Stack.Screen name="quote/[id]" options={{ presentation: 'modal' }} />
+    </Stack>
   );
 }

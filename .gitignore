@@ -56,3 +56,8 @@ example
 # generated native folders
 /ios
 /android
+
+# Backend Java / Maven build artifacts
+backend/target/
+target/
+*.class

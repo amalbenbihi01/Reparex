@@ -97,7 +97,7 @@ export default function ClientProfileScreen() {
           <Button
             title="Passer en mode Réparateur Pro"
             variant="secondary"
-            onPress={() => router.replace('/(repairer)/index')}
+            onPress={() => router.replace('/(repairer)/(tabs)' as any)}
             icon={<Ionicons name="construct-outline" size={18} color="#ffffff" />}
           />
         </Card>

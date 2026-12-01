@@ -32,7 +32,7 @@ export default function RoleSelectScreen() {
         {/* 2 Cartes de choix de rôle */}
         <View className="gap-4 my-auto">
           {/* Carte 1 : Espace Client */}
-          <Pressable onPress={() => router.replace('/(client)/(tabs)/index')}>
+          <Pressable onPress={() => router.replace('/(client)/(tabs)' as any)}>
             <Card className="border-2 border-blue-600 active:bg-blue-50/50">
               <View className="flex-row items-start justify-between mb-3">
                 <View className="w-12 h-12 rounded-xl bg-blue-100 items-center justify-center">
@@ -51,14 +51,14 @@ export default function RoleSelectScreen() {
               <Button
                 title="Accéder à l'espace Client"
                 variant="primary"
-                onPress={() => router.replace('/(client)/(tabs)/index')}
+                onPress={() => router.replace('/(client)/(tabs)' as any)}
                 icon={<Ionicons name="arrow-forward" size={18} color="#ffffff" />}
               />
             </Card>
           </Pressable>
 
           {/* Carte 2 : Espace Réparateur */}
-          <Pressable onPress={() => router.replace('/(repairer)/index')}>
+          <Pressable onPress={() => router.replace('/(repairer)/(tabs)' as any)}>
             <Card className="border-2 border-amber-500 active:bg-amber-50/50">
               <View className="flex-row items-start justify-between mb-3">
                 <View className="w-12 h-12 rounded-xl bg-amber-100 items-center justify-center">
@@ -77,18 +77,28 @@ export default function RoleSelectScreen() {
               <Button
                 title="Accéder à l'espace Réparateur"
                 variant="secondary"
-                onPress={() => router.replace('/(repairer)/index')}
+                onPress={() => router.replace('/(repairer)/(tabs)' as any)}
                 icon={<Ionicons name="arrow-forward" size={18} color="#ffffff" />}
               />
             </Card>
           </Pressable>
         </View>
 
-        {/* Liens en bas */}
-        <View className="items-center mt-6">
+        {/* Liens en bas & Accès Démo Admin */}
+        <View className="items-center mt-6 gap-3">
           <Text className="text-xs text-slate-400 text-center">
-            Vous pourrez basculer entre les deux modes à tout moment depuis les profils.
+            Vous pourrez basculer entre les modes à tout moment depuis les profils.
           </Text>
+
+          <Pressable
+            onPress={() => router.replace('/(admin)/(tabs)' as any)}
+            className="flex-row items-center py-2 px-3.5 bg-slate-100 rounded-xl active:bg-slate-200"
+          >
+            <Ionicons name="shield-checkmark-outline" size={16} color="#4f46e5" />
+            <Text className="text-xs font-bold text-indigo-600 ml-1.5">
+              Accès Démo : Espace Administrateur
+            </Text>
+          </Pressable>
         </View>
       </ScrollView>
     </SafeAreaView>

@@ -1,4 +1,4 @@
-import { View, Text, ScrollView } from 'react-native';
+import { View, Text, ScrollView, Pressable } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -81,6 +81,16 @@ export default function WelcomeScreen() {
             variant="outline"
             onPress={() => router.push('/(auth)/login')}
           />
+
+          {/* Lien simple pour accéder à la page Practice */}
+          <Pressable
+            onPress={() => router.push('/practice')}
+            className="py-2.5 items-center"
+          >
+            <Text className="text-sm font-semibold text-blue-600 underline">
+              Ouvrir la page Practice (TP)
+            </Text>
+          </Pressable>
         </View>
       </ScrollView>
     </SafeAreaView>
