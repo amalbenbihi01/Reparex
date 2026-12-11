@@ -9,7 +9,7 @@ export default function RepairerLayout() {
     >
       <Stack.Screen name="(tabs)" />
       <Stack.Screen name="request/[id]" />
-      <Stack.Screen name="quote/[id]" options={{ presentation: 'modal' }} />
+      <Stack.Screen name="quote/[id]" />
     </Stack>
   );
 }

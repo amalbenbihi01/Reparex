@@ -61,14 +61,14 @@ export default function RepairerRequestsScreen() {
   ];
 
   return (
-    <SafeAreaView className="flex-1 bg-slate-50">
+    <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: '#f8fafc' }}>
       <ScrollView
-        contentContainerClassName="p-5 pb-8"
+        contentContainerClassName="p-5 pb-12"
         showsVerticalScrollIndicator={false}
       >
         <Header
-          title="Demandes Reçues"
-          subtitle="Pannes publiées par les clients près de votre atelier au Maroc."
+          title="Demandes reçues"
+          subtitle="Consultez les pannes et proposez un devis"
         />
 
         <View className="mb-4">
@@ -76,7 +76,7 @@ export default function RepairerRequestsScreen() {
             placeholder="Filtrer par appareil, quartier..."
             value={search}
             onChangeText={setSearch}
-            icon={<Ionicons name="search" size={20} color="#94a3b8" />}
+            icon={<Ionicons name="search" size={20} color="#64748b" />}
           />
         </View>
 

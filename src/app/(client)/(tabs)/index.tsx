@@ -1,9 +1,11 @@
 import { useState } from 'react';
-import { View, Text, ScrollView, Pressable } from 'react-native';
+import { View, Text, ScrollView, Pressable, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { Card, Header, Badge, Button, Input } from '@/components/ui';
+import { Header, Button, Input } from '@/components/ui';
+
+const repairerAvatar = require('../../../../assets/images/repairer-avatar.jpg');
 
 export default function ClientHomeScreen() {
   const router = useRouter();
@@ -11,10 +13,10 @@ export default function ClientHomeScreen() {
 
   // Catégories populaires en raccourci
   const popularCategories = [
-    { id: 'smartphones', name: 'Smartphones', icon: 'phone-portrait-outline', count: '120 pros' },
-    { id: 'electro', name: 'Électroménager', icon: 'tv-outline', count: '85 pros' },
-    { id: 'plumbing', name: 'Plomberie', icon: 'water-outline', count: '64 pros' },
-    { id: 'ac', name: 'Climatisation', icon: 'snow-outline', count: '42 pros' },
+    { id: 'smartphones', name: 'Smartphones', icon: 'phone-portrait-outline' },
+    { id: 'electro', name: 'Électroménager', icon: 'tv-outline' },
+    { id: 'plumbing', name: 'Plomberie', icon: 'water-outline' },
+    { id: 'ac', name: 'Climatisation', icon: 'snow-outline' },
   ];
 
   // Aperçu de réparateurs fictifs
@@ -22,65 +24,59 @@ export default function ClientHomeScreen() {
     {
       id: '1',
       name: 'Youssef El Alami',
-      specialty: 'Réparation Smartphones & PC',
-      city: 'Casablanca (Maârif)',
+      specialty: 'Smartphones & PC',
+      city: 'Casablanca',
       rating: 4.9,
-      reviews: 128,
-      verified: true,
     },
     {
       id: '2',
       name: 'Hassan Amrani',
-      specialty: 'Électroménager & Climatisation',
-      city: 'Rabat (Agdal)',
+      specialty: 'Électroménager & Clim',
+      city: 'Rabat',
       rating: 4.8,
-      reviews: 94,
-      verified: true,
     },
   ];
 
   return (
-    <SafeAreaView className="flex-1 bg-slate-50">
+    <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: '#f8fafc' }}>
       <ScrollView
-        contentContainerClassName="p-5 pb-8"
+        contentContainerClassName="p-5 pb-12"
         showsVerticalScrollIndicator={false}
       >
         {/* En-tête Client */}
-        <View className="flex-row items-center justify-between mb-4">
-          <View>
-            <Text className="text-sm font-semibold text-slate-500">
-              Bonjour 👋
-            </Text>
-            <Text className="text-2xl font-extrabold text-slate-900">
-              Bienvenue sur Repare<Text className="text-amber-500">X</Text>
-            </Text>
-          </View>
-          <View className="w-10 h-10 rounded-full bg-blue-100 items-center justify-center">
-            <Ionicons name="notifications-outline" size={20} color="#2563eb" />
-          </View>
+        <View className="mb-4">
+          <Text className="text-sm font-medium text-slate-500">Bonjour</Text>
+          <Text className="text-2xl font-extrabold text-slate-900">
+            Repare<Text className="text-amber-500">X</Text>
+          </Text>
         </View>
 
         {/* Barre de recherche */}
         <View className="mb-5">
           <Input
-            placeholder="Que souhaitez-vous réparer aujourd'hui ?"
+            placeholder="Que souhaitez-vous réparer ?"
             value={search}
             onChangeText={setSearch}
-            icon={<Ionicons name="search" size={20} color="#94a3b8" />}
+            icon={<Ionicons name="search" size={20} color="#64748b" />}
           />
         </View>
 
-        {/* Bannière Action : Créer une demande */}
-        <Card className="bg-blue-600 border-0 mb-6 p-5">
-          <View className="flex-row items-center justify-between mb-2">
-            <Badge label="100% Gratuit" variant="secondary" className="bg-amber-400 border-0" />
-            <Ionicons name="sparkles" size={20} color="#fcd34d" />
-          </View>
-          <Text className="text-xl font-extrabold text-white mb-1">
+        {/* Action principale : Créer une demande */}
+        <View
+          style={{ backgroundColor: '#eff6ff', borderColor: '#bfdbfe', borderWidth: 1 }}
+          className="rounded-2xl p-5 mb-6"
+        >
+          <Text
+            style={{ color: '#1e3a8a' }}
+            className="text-lg font-extrabold mb-1.5"
+          >
             Un appareil en panne ?
           </Text>
-          <Text className="text-sm text-blue-100 mb-4 leading-5">
-            Décrivez votre problème en 1 minute et recevez des devis gratuits d'artisans proches de chez vous.
+          <Text
+            style={{ color: '#1e293b' }}
+            className="text-[15px] font-medium leading-6 mb-4"
+          >
+            Décrivez votre problème et recevez des devis gratuits.
           </Text>
           <Button
             title="Créer une demande"
@@ -88,17 +84,16 @@ export default function ClientHomeScreen() {
             onPress={() => router.push('/(client)/create-request')}
             icon={<Ionicons name="add-circle-outline" size={20} color="#ffffff" />}
           />
-        </Card>
+        </View>
 
         {/* Catégories populaires */}
         <View className="mb-6">
           <View className="flex-row items-center justify-between mb-3">
-            <Header
-              title="Catégories populaires"
-              subtitle="Trouvez un réparateur par domaine"
-              className="mb-0"
-            />
-            <Pressable onPress={() => router.push('/(client)/(tabs)/categories')}>
+            <Header title="Catégories" className="mb-0 flex-1 pr-2" />
+            <Pressable
+              onPress={() => router.push('/(client)/(tabs)/categories')}
+              className="shrink-0 py-1"
+            >
               <Text className="text-xs font-bold text-blue-600">Voir tout</Text>
             </Pressable>
           </View>
@@ -108,27 +103,27 @@ export default function ClientHomeScreen() {
               <Pressable
                 key={cat.id}
                 onPress={() => router.push('/(client)/(tabs)/categories')}
-                className="flex-1 min-w-[45%] bg-white p-3.5 rounded-xl border border-slate-200/80 active:bg-slate-50"
+                className="flex-1 min-w-[45%] bg-white p-3.5 rounded-xl border border-slate-200 flex-row items-center gap-2.5 active:bg-slate-50"
               >
-                <View className="w-9 h-9 rounded-lg bg-blue-50 items-center justify-center mb-2">
-                  <Ionicons name={cat.icon as any} size={20} color="#2563eb" />
+                <View className="w-9 h-9 rounded-lg bg-blue-50 items-center justify-center">
+                  <Ionicons name={cat.icon as any} size={18} color="#2563eb" />
                 </View>
-                <Text className="text-sm font-bold text-slate-800">{cat.name}</Text>
-                <Text className="text-xs text-slate-400 mt-0.5">{cat.count}</Text>
+                <Text className="text-sm font-bold text-slate-800 flex-1" numberOfLines={1}>
+                  {cat.name}
+                </Text>
               </Pressable>
             ))}
           </View>
         </View>
 
         {/* Réparateurs recommandés */}
-        <View className="mb-2">
+        <View>
           <View className="flex-row items-center justify-between mb-3">
-            <Header
-              title="Réparateurs recommandés"
-              subtitle="Professionnels vérifiés au Maroc"
-              className="mb-0"
-            />
-            <Pressable onPress={() => router.push('/(client)/repairers')}>
+            <Header title="Réparateurs" className="mb-0 flex-1 pr-2" />
+            <Pressable
+              onPress={() => router.push('/(client)/repairers')}
+              className="shrink-0 py-1"
+            >
               <Text className="text-xs font-bold text-blue-600">Tous les pros</Text>
             </Pressable>
           </View>
@@ -137,42 +132,33 @@ export default function ClientHomeScreen() {
             {featuredRepairers.map((rep) => (
               <Pressable
                 key={rep.id}
-                onPress={() => router.push({ pathname: '/(client)/repairer/[id]', params: { id: rep.id } })}
+                onPress={() =>
+                  router.push({ pathname: '/(client)/repairer/[id]', params: { id: rep.id } })
+                }
               >
-                <Card className="active:bg-slate-50">
-                  <View className="flex-row items-start justify-between mb-2">
-                    <View className="flex-row items-center gap-3">
-                      <View className="w-12 h-12 rounded-xl bg-slate-100 items-center justify-center">
-                        <Ionicons name="person" size={24} color="#64748b" />
-                      </View>
-                      <View>
-                        <View className="flex-row items-center gap-1.5">
-                          <Text className="text-base font-bold text-slate-900">
-                            {rep.name}
-                          </Text>
-                          {rep.verified && (
-                            <Ionicons name="checkmark-circle" size={16} color="#059669" />
-                          )}
-                        </View>
-                        <Text className="text-xs text-slate-500">{rep.specialty}</Text>
+                <View className="bg-white rounded-2xl p-4 border border-slate-200">
+                  <View className="flex-row items-center justify-between">
+                    <View className="flex-row items-center gap-3 flex-1 pr-2">
+                      <Image
+                        source={repairerAvatar}
+                        style={{ width: 48, height: 48, borderRadius: 24 }}
+                        resizeMode="cover"
+                      />
+                      <View className="flex-1">
+                        <Text className="text-base font-bold text-slate-900">
+                          {rep.name}
+                        </Text>
+                        <Text className="text-xs text-slate-600 mt-0.5">
+                          {rep.specialty} • {rep.city}
+                        </Text>
                       </View>
                     </View>
-                    <Badge label="Disponible" variant="success" />
-                  </View>
-
-                  <View className="flex-row items-center justify-between pt-3 border-t border-slate-100 mt-2">
-                    <View className="flex-row items-center gap-1">
-                      <Ionicons name="location-outline" size={15} color="#94a3b8" />
-                      <Text className="text-xs text-slate-600">{rep.city}</Text>
-                    </View>
-                    <View className="flex-row items-center gap-1">
-                      <Ionicons name="star" size={15} color="#f59e0b" />
-                      <Text className="text-xs font-bold text-slate-800">
-                        {rep.rating} ({rep.reviews})
-                      </Text>
+                    <View className="flex-row items-center gap-1 shrink-0">
+                      <Ionicons name="star" size={14} color="#f59e0b" />
+                      <Text className="text-xs font-bold text-slate-800">{rep.rating}</Text>
                     </View>
                   </View>
-                </Card>
+                </View>
               </Pressable>
             ))}
           </View>

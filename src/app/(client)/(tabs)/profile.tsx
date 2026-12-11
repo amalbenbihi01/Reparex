@@ -1,9 +1,11 @@
 import { useState } from 'react';
-import { View, Text, ScrollView, Pressable, Alert } from 'react-native';
+import { View, Text, ScrollView, Pressable, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Header, Card, Badge, Button, Input } from '@/components/ui';
+
+const clientProfilePhoto = require('../../../../assets/images/client-profile-avatar.jpg');
 
 export default function ClientProfileScreen() {
   const router = useRouter();
@@ -22,24 +24,43 @@ export default function ClientProfileScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-slate-50">
+    <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: '#f8fafc' }}>
       <ScrollView
-        contentContainerClassName="p-5 pb-8"
+        contentContainerClassName="p-5 pb-12"
         showsVerticalScrollIndicator={false}
       >
-        <Header
-          title="Mon Profil Client"
-          subtitle="Gérez vos coordonnées et vos préférences de contact."
-        />
+        <Header title="Mon Profil" />
 
-        {/* Carte Identité */}
-        <Card className="items-center mb-4 py-6">
-          <View className="w-20 h-20 rounded-full bg-blue-100 items-center justify-center mb-3">
-            <Ionicons name="person" size={40} color="#2563eb" />
+        {/* Carte Identité avec photo circulaire */}
+        <Card className="mb-4 p-4">
+          <View className="flex-row items-center gap-4">
+            <View
+              style={{
+                width: 72,
+                height: 72,
+                borderRadius: 36,
+                borderColor: '#bfdbfe',
+                borderWidth: 2,
+                overflow: 'hidden',
+              }}
+              className="shrink-0 bg-blue-50"
+            >
+              <Image
+                source={clientProfilePhoto}
+                style={{ width: '100%', height: '100%' }}
+                resizeMode="cover"
+              />
+            </View>
+
+            <View className="flex-1">
+              <Text className="text-lg font-extrabold text-slate-900">{name}</Text>
+              <Text className="text-xs text-slate-500 mt-0.5">{email}</Text>
+              <View className="flex-row items-center gap-2 mt-2">
+                <Badge label="Client" variant="primary" />
+                <Text className="text-xs text-slate-600 font-medium">{city}</Text>
+              </View>
+            </View>
           </View>
-          <Text className="text-xl font-extrabold text-slate-900">{name}</Text>
-          <Text className="text-xs text-slate-500 mt-0.5">{email}</Text>
-          <Badge label="Client Particulier" variant="primary" className="mt-2" />
         </Card>
 
         {/* Détails du compte / Modification en mode démo */}
@@ -69,36 +90,43 @@ export default function ClientProfileScreen() {
             <View className="gap-2.5 pt-1">
               <View className="flex-row items-center justify-between">
                 <Text className="text-xs text-slate-400">Ville</Text>
-                <Text className="text-sm font-semibold text-slate-800">{city}</Text>
+                <Text className="text-sm font-semibold text-slate-800 text-right flex-1 ml-3">
+                  {city}
+                </Text>
               </View>
               <View className="flex-row items-center justify-between">
                 <Text className="text-xs text-slate-400">Téléphone</Text>
-                <Text className="text-sm font-semibold text-slate-800">{phone}</Text>
+                <Text className="text-sm font-semibold text-slate-800 text-right flex-1 ml-3">
+                  {phone}
+                </Text>
               </View>
               <View className="flex-row items-center justify-between">
                 <Text className="text-xs text-slate-400">Email</Text>
-                <Text className="text-sm font-semibold text-slate-800">{email}</Text>
+                <Text className="text-sm font-semibold text-slate-800 text-right flex-1 ml-3">
+                  {email}
+                </Text>
               </View>
             </View>
           )}
         </Card>
 
-        {/* Raccourci Démo : Basculer vers l'Espace Réparateur */}
-        <Card className="border border-amber-300 bg-amber-50/40 mb-4">
-          <View className="flex-row items-center gap-2.5 mb-2">
-            <Ionicons name="swap-horizontal" size={20} color="#d97706" />
-            <Text className="text-sm font-bold text-amber-900">
-              Mode Démo RepareX
-            </Text>
-          </View>
-          <Text className="text-xs text-amber-800 leading-4 mb-3">
-            Vous souhaitez tester l'application du point de vue d'un artisan réparateur ?
+        {/* Changement d'espace */}
+        <Card className="border border-slate-200 bg-white mb-4 gap-2.5">
+          <Text className="text-sm font-bold text-slate-900">
+            Changer d'espace
           </Text>
           <Button
             title="Passer en mode Réparateur Pro"
             variant="secondary"
             onPress={() => router.replace('/(repairer)/(tabs)' as any)}
             icon={<Ionicons name="construct-outline" size={18} color="#ffffff" />}
+          />
+
+          <Button
+            title="Revenir au choix du rôle"
+            variant="outline"
+            onPress={() => router.push('/(auth)/role-select')}
+            icon={<Ionicons name="apps-outline" size={18} color="#2563eb" />}
           />
         </Card>
 

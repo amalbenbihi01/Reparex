@@ -14,29 +14,22 @@ export default function AdminProfileScreen() {
   const [phone, setPhone] = useState('06 60 12 34 56');
 
   return (
-    <SafeAreaView className="flex-1 bg-slate-50">
+    <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: '#f8fafc' }}>
       <ScrollView
-        contentContainerClassName="p-5 pb-8"
+        contentContainerClassName="p-5 pb-12"
         showsVerticalScrollIndicator={false}
       >
-        <Header
-          title="Profil Administrateur"
-          subtitle="Paramètres du compte de supervision RepareX."
-        />
+        <Header title="Profil Admin" />
 
         {/* Fiche Administrateur */}
-        <Card className="items-center py-6 mb-4 border border-indigo-200">
-          <View className="w-20 h-20 rounded-2xl bg-indigo-100 items-center justify-center mb-3">
-            <Ionicons name="shield-checkmark" size={40} color="#4f46e5" />
+        <Card className="items-center py-5 mb-4 border border-slate-200">
+          <View className="w-16 h-16 rounded-full bg-indigo-100 items-center justify-center mb-2.5">
+            <Ionicons name="shield-checkmark" size={32} color="#4f46e5" />
           </View>
-          <Text className="text-xl font-extrabold text-slate-900">{name}</Text>
+          <Text className="text-lg font-extrabold text-slate-900">{name}</Text>
           <Text className="text-xs text-indigo-700 font-semibold mt-0.5">{roleTitle}</Text>
           <Text className="text-xs text-slate-400 mt-0.5">{email}</Text>
-
-          <View className="flex-row gap-2 mt-3">
-            <Badge label="Super Admin" variant="primary" />
-            <Badge label="Accès Total Maroc" variant="secondary" />
-          </View>
+          <Badge label="Administrateur" variant="primary" className="mt-2.5" />
         </Card>
 
         {/* Coordonnées */}
@@ -98,6 +91,13 @@ export default function AdminProfileScreen() {
             variant="secondary"
             onPress={() => router.replace('/(repairer)/(tabs)' as any)}
             icon={<Ionicons name="construct-outline" size={18} color="#ffffff" />}
+          />
+
+          <Button
+            title="Revenir au choix du rôle"
+            variant="outline"
+            onPress={() => router.push('/(auth)/role-select')}
+            icon={<Ionicons name="apps-outline" size={18} color="#2563eb" />}
           />
         </Card>
 

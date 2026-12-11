@@ -23,9 +23,9 @@ export default function RepairerRequestDetailScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-slate-50">
+    <SafeAreaView style={{ flex: 1, backgroundColor: '#f8fafc' }}>
       <ScrollView
-        contentContainerClassName="p-5 pb-8"
+        contentContainerClassName="p-5 pb-12"
         showsVerticalScrollIndicator={false}
       >
         <Pressable
@@ -55,10 +55,10 @@ export default function RepairerRequestDetailScreen() {
           </Text>
 
           <View className="flex-row items-center gap-3">
-            <View className="w-10 h-10 rounded-full bg-slate-100 items-center justify-center">
+            <View className="w-10 h-10 rounded-full bg-slate-100 items-center justify-center shrink-0">
               <Ionicons name="person" size={20} color="#64748b" />
             </View>
-            <View>
+            <View className="flex-1">
               <Text className="text-sm font-bold text-slate-800">
                 {request.clientName}
               </Text>
@@ -69,7 +69,7 @@ export default function RepairerRequestDetailScreen() {
           <View className="pt-2 border-t border-slate-100">
             <View className="flex-row items-center gap-1.5">
               <Ionicons name="location" size={16} color="#d97706" />
-              <Text className="text-xs font-semibold text-slate-700">
+              <Text className="text-xs font-semibold text-slate-700 flex-1">
                 {request.city}
               </Text>
             </View>
@@ -86,13 +86,13 @@ export default function RepairerRequestDetailScreen() {
           </Text>
 
           <View className="flex-row justify-between pt-3 border-t border-slate-100 mt-2">
-            <View>
+            <View className="flex-1 pr-2">
               <Text className="text-[11px] text-slate-400">Catégorie</Text>
               <Text className="text-xs font-semibold text-slate-800">
                 {request.category}
               </Text>
             </View>
-            <View>
+            <View className="flex-1 pl-2">
               <Text className="text-[11px] text-slate-400">Urgence</Text>
               <Text className="text-xs font-semibold text-amber-600">
                 {request.urgency}

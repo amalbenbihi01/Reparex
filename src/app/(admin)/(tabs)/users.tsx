@@ -114,14 +114,14 @@ export default function AdminUsersScreen() {
   });
 
   return (
-    <SafeAreaView className="flex-1 bg-slate-50">
+    <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: '#f8fafc' }}>
       <ScrollView
-        contentContainerClassName="p-5 pb-8"
+        contentContainerClassName="p-5 pb-12"
         showsVerticalScrollIndicator={false}
       >
         <Header
-          title="Gestion des Utilisateurs"
-          subtitle="Supervisez les comptes clients et réparateurs inscrits au Maroc."
+          title="Utilisateurs"
+          subtitle="Clients et réparateurs inscrits"
         />
 
         {/* Barre de recherche */}

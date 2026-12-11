@@ -13,24 +13,32 @@ export function Input({
   icon,
   containerClassName = '',
   className = '',
+  placeholderTextColor = '#64748b',
   ...textInputProps
 }: InputProps) {
+  const isMultiline = Boolean(textInputProps.multiline);
+
   return (
     <View className={`w-full ${containerClassName}`}>
       {label && (
-        <Text className="text-sm font-semibold text-slate-700 mb-1.5">
+        <Text className="text-sm font-semibold text-slate-800 mb-1.5">
           {label}
         </Text>
       )}
       <View
-        className={`flex-row items-center bg-white border rounded-xl px-3.5 py-2.5 ${
-          error ? 'border-red-500' : 'border-slate-200'
-        }`}
+        className={`flex-row bg-white border rounded-xl px-4 ${
+          isMultiline ? 'items-start py-3.5' : 'items-center py-3'
+        } ${error ? 'border-red-500' : 'border-slate-300'}`}
       >
-        {icon && <View className="mr-2 text-slate-400">{icon}</View>}
+        {icon && (
+          <View className={`mr-2.5 ${isMultiline ? 'mt-0.5' : ''}`}>{icon}</View>
+        )}
         <TextInput
-          placeholderTextColor="#94a3b8"
-          className={`flex-1 text-slate-900 text-base ${className}`}
+          placeholderTextColor={placeholderTextColor}
+          textAlignVertical={isMultiline ? 'top' : 'center'}
+          className={`flex-1 text-slate-900 text-base leading-6 ${
+            isMultiline ? 'min-h-28 pt-0' : ''
+          } ${className}`}
           {...textInputProps}
         />
       </View>

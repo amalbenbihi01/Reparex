@@ -68,14 +68,14 @@ export default function AdminReportsScreen() {
   });
 
   return (
-    <SafeAreaView className="flex-1 bg-slate-50">
+    <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: '#f8fafc' }}>
       <ScrollView
-        contentContainerClassName="p-5 pb-8"
+        contentContainerClassName="p-5 pb-12"
         showsVerticalScrollIndicator={false}
       >
         <Header
-          title="Signalements & Litiges"
-          subtitle="Modération et résolution des conflits entre clients et artisans."
+          title="Signalements"
+          subtitle="Suivi et traitement des litiges"
         />
 
         {/* Filtres par statut */}

@@ -6,9 +6,8 @@ import { useRouter } from 'expo-router';
 export default function PracticeScreen() {
   const router = useRouter();
 
-  // ==========================================================
   // Exercice 1 : Variable d'état pour le compteur
-  // ==========================================================
+ 
   const [count, setCount] = useState(0);
 
   function ajouterUn() {
@@ -68,8 +67,11 @@ export default function PracticeScreen() {
   }
 
   return (
-    <SafeAreaView className="flex-1 bg-slate-100">
-      <ScrollView className="flex-1 p-4" showsVerticalScrollIndicator={false}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: '#f1f5f9' }}>
+      <ScrollView
+        contentContainerClassName="p-4 pb-10"
+        showsVerticalScrollIndicator={false}
+      >
         {/* Bouton simple pour revenir en arrière */}
         <Pressable
           onPress={() => router.back()}

@@ -50,14 +50,14 @@ export default function RepairerInterventionsScreen() {
   });
 
   return (
-    <SafeAreaView className="flex-1 bg-slate-50">
+    <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: '#f8fafc' }}>
       <ScrollView
-        contentContainerClassName="p-5 pb-8"
+        contentContainerClassName="p-5 pb-12"
         showsVerticalScrollIndicator={false}
       >
         <Header
-          title="Mes Interventions"
-          subtitle="Gérez votre planning et vos chantiers de réparation au Maroc."
+          title="Interventions"
+          subtitle="Suivez vos réparations acceptées"
         />
 
         {/* Filtres simples */}

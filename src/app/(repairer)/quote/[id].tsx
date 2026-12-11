@@ -21,14 +21,15 @@ export default function RepairerQuoteScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-slate-50">
+    <SafeAreaView style={{ flex: 1, backgroundColor: '#f8fafc' }}>
       <ScrollView
-        contentContainerClassName="p-5 pb-8"
+        contentContainerClassName="p-5 pb-12"
         showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
       >
         <Pressable
           onPress={() => router.back()}
-          className="flex-row items-center mb-3"
+          className="flex-row items-center pt-1 mb-3"
         >
           <Ionicons name="arrow-back" size={22} color="#d97706" />
           <Text className="text-sm font-semibold text-amber-700 ml-1">Annuler</Text>

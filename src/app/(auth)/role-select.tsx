@@ -1,22 +1,31 @@
-import { View, Text, ScrollView, Pressable } from 'react-native';
+import { View, Text, ScrollView, Pressable, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Card, Header, Badge, Button } from '@/components/ui';
 
+const clientAvatar = require('../../../assets/images/client-avatar.jpg');
+const repairerAvatar = require('../../../assets/images/repairer-avatar.jpg');
+
 export default function RoleSelectScreen() {
   const router = useRouter();
 
   return (
-    <SafeAreaView className="flex-1 bg-slate-50">
+    <SafeAreaView style={{ flex: 1, backgroundColor: '#f8fafc' }}>
       <ScrollView
-        contentContainerClassName="p-6 justify-between flex-grow"
+        contentContainerClassName="p-6 pb-10 justify-between flex-grow"
         showsVerticalScrollIndicator={false}
       >
         {/* En-tête */}
         <View>
           <Pressable
-            onPress={() => router.back()}
+            onPress={() => {
+              if (router.canGoBack()) {
+                router.back();
+              } else {
+                router.replace('/(auth)/welcome');
+              }
+            }}
             className="flex-row items-center mb-4"
           >
             <Ionicons name="arrow-back" size={22} color="#2563eb" />
@@ -34,16 +43,25 @@ export default function RoleSelectScreen() {
           {/* Carte 1 : Espace Client */}
           <Pressable onPress={() => router.replace('/(client)/(tabs)' as any)}>
             <Card className="border-2 border-blue-600 active:bg-blue-50/50">
-              <View className="flex-row items-start justify-between mb-3">
-                <View className="w-12 h-12 rounded-xl bg-blue-100 items-center justify-center">
-                  <Ionicons name="person" size={24} color="#2563eb" />
+              <View className="flex-row items-center gap-3.5 mb-3">
+                <View className="w-16 h-16 rounded-full bg-blue-100 border-2 border-blue-200 overflow-hidden shrink-0">
+                  <Image
+                    source={clientAvatar}
+                    style={{ width: '100%', height: '100%' }}
+                    resizeMode="cover"
+                  />
                 </View>
-                <Badge label="Client" variant="primary" />
+
+                <View className="flex-1">
+                  <View className="self-start mb-1">
+                    <Badge label="Client" variant="primary" />
+                  </View>
+                  <Text className="text-lg font-bold text-slate-900 leading-6">
+                    J'ai besoin d'une réparation
+                  </Text>
+                </View>
               </View>
 
-              <Text className="text-lg font-bold text-slate-900 mb-1">
-                J'ai besoin d'une réparation
-              </Text>
               <Text className="text-sm text-slate-600 leading-5 mb-4">
                 Publiez gratuitement vos demandes de dépannage, recevez plusieurs devis et choisissez l'artisan idéal.
               </Text>
@@ -60,16 +78,25 @@ export default function RoleSelectScreen() {
           {/* Carte 2 : Espace Réparateur */}
           <Pressable onPress={() => router.replace('/(repairer)/(tabs)' as any)}>
             <Card className="border-2 border-amber-500 active:bg-amber-50/50">
-              <View className="flex-row items-start justify-between mb-3">
-                <View className="w-12 h-12 rounded-xl bg-amber-100 items-center justify-center">
-                  <Ionicons name="construct" size={24} color="#f59e0b" />
+              <View className="flex-row items-center gap-3.5 mb-3">
+                <View className="w-16 h-16 rounded-full bg-amber-100 border-2 border-amber-200 overflow-hidden shrink-0">
+                  <Image
+                    source={repairerAvatar}
+                    style={{ width: '100%', height: '100%' }}
+                    resizeMode="cover"
+                  />
                 </View>
-                <Badge label="Réparateur Pro" variant="secondary" />
+
+                <View className="flex-1">
+                  <View className="self-start mb-1">
+                    <Badge label="Réparateur Pro" variant="secondary" />
+                  </View>
+                  <Text className="text-lg font-bold text-slate-900 leading-6">
+                    Je suis réparateur professionnel
+                  </Text>
+                </View>
               </View>
 
-              <Text className="text-lg font-bold text-slate-900 mb-1">
-                Je suis réparateur professionnel
-              </Text>
               <Text className="text-sm text-slate-600 leading-5 mb-4">
                 Découvrez les pannes signalées dans votre ville, envoyez vos propositions et développez votre clientèle.
               </Text>

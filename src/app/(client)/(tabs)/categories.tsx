@@ -75,14 +75,14 @@ export default function CategoriesScreen() {
   ];
 
   return (
-    <SafeAreaView className="flex-1 bg-slate-50">
+    <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: '#f8fafc' }}>
       <ScrollView
-        contentContainerClassName="p-5 pb-8"
+        contentContainerClassName="p-5 pb-12"
         showsVerticalScrollIndicator={false}
       >
         <Header
-          title="Toutes les Catégories"
-          subtitle="Choisissez le domaine de réparation pour trouver des spécialistes au Maroc."
+          title="Catégories"
+          subtitle="Choisissez un domaine de réparation"
         />
 
         <View className="gap-3 mt-2">

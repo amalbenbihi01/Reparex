@@ -1,9 +1,11 @@
 import { useState } from 'react';
-import { View, Text, ScrollView, Pressable } from 'react-native';
+import { View, Text, ScrollView, Pressable, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Header, Card, Badge, Input } from '@/components/ui';
+
+const repairerAvatar = require('../../../assets/images/repairer-avatar.jpg');
 
 export default function RepairersListScreen() {
   const router = useRouter();
@@ -53,9 +55,9 @@ export default function RepairersListScreen() {
   ];
 
   return (
-    <SafeAreaView className="flex-1 bg-slate-50">
+    <SafeAreaView style={{ flex: 1, backgroundColor: '#f8fafc' }}>
       <ScrollView
-        contentContainerClassName="p-5 pb-8"
+        contentContainerClassName="p-5 pb-12"
         showsVerticalScrollIndicator={false}
       >
         <Pressable
@@ -76,7 +78,7 @@ export default function RepairersListScreen() {
             placeholder="Rechercher par nom, ville ou spécialité..."
             value={search}
             onChangeText={setSearch}
-            icon={<Ionicons name="search" size={20} color="#94a3b8" />}
+            icon={<Ionicons name="search" size={20} color="#64748b" />}
           />
         </View>
 
@@ -94,9 +96,11 @@ export default function RepairersListScreen() {
               <Card className="active:bg-slate-50">
                 <View className="flex-row items-start justify-between mb-2">
                   <View className="flex-row items-center gap-3">
-                    <View className="w-12 h-12 rounded-xl bg-blue-100 items-center justify-center">
-                      <Ionicons name="person" size={24} color="#2563eb" />
-                    </View>
+                    <Image
+                      source={repairerAvatar}
+                      style={{ width: 48, height: 48, borderRadius: 24 }}
+                      resizeMode="cover"
+                    />
                     <View>
                       <View className="flex-row items-center gap-1.5">
                         <Text className="text-base font-bold text-slate-900">

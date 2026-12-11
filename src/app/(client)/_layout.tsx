@@ -8,7 +8,7 @@ export default function ClientLayout() {
       }}
     >
       <Stack.Screen name="(tabs)" />
-      <Stack.Screen name="create-request" options={{ presentation: 'modal' }} />
+      <Stack.Screen name="create-request" />
       <Stack.Screen name="repairers" />
       <Stack.Screen name="repairer/[id]" />
       <Stack.Screen name="request/[id]" />

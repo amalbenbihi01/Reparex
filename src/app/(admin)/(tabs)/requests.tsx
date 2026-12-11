@@ -83,14 +83,14 @@ export default function AdminRequestsScreen() {
   });
 
   return (
-    <SafeAreaView className="flex-1 bg-slate-50">
+    <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: '#f8fafc' }}>
       <ScrollView
-        contentContainerClassName="p-5 pb-8"
+        contentContainerClassName="p-5 pb-12"
         showsVerticalScrollIndicator={false}
       >
         <Header
-          title="Toutes les Demandes"
-          subtitle="Supervisez les pannes publiées par les clients dans tout le Royaume."
+          title="Demandes"
+          subtitle="Suivi des demandes de réparation"
         />
 
         {/* Barre de recherche */}

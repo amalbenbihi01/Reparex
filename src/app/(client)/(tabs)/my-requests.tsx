@@ -52,26 +52,26 @@ export default function MyRequestsScreen() {
   ];
 
   return (
-    <SafeAreaView className="flex-1 bg-slate-50">
+    <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: '#f8fafc' }}>
       <ScrollView
-        contentContainerClassName="p-5 pb-8"
+        contentContainerClassName="p-5 pb-12"
         showsVerticalScrollIndicator={false}
       >
-        <View className="flex-row items-center justify-between mb-2">
-          <Header
-            title="Mes Demandes"
-            subtitle="Suivez l'état d'avancement de vos réparations en temps réel."
-            className="mb-0"
-          />
-          <Pressable
+        <Header
+          title="Mes demandes"
+          subtitle="Suivez l'état de vos réparations"
+        />
+
+        <View className="mb-4">
+          <Button
+            title="Créer une demande"
+            variant="primary"
             onPress={() => router.push('/(client)/create-request')}
-            className="w-10 h-10 rounded-full bg-blue-600 items-center justify-center shadow-sm"
-          >
-            <Ionicons name="add" size={24} color="#ffffff" />
-          </Pressable>
+            icon={<Ionicons name="add-circle-outline" size={20} color="#ffffff" />}
+          />
         </View>
 
-        <View className="gap-3 mt-4">
+        <View className="gap-3">
           {requests.map((item) => (
             <Pressable
               key={item.id}
@@ -88,42 +88,26 @@ export default function MyRequestsScreen() {
                     <Text className="text-base font-bold text-slate-900 mb-0.5">
                       {item.title}
                     </Text>
-                    <Text className="text-xs text-slate-400">
+                    <Text className="text-xs text-slate-500">
                       {item.category} • {item.city} • {item.date}
                     </Text>
                   </View>
                   <Badge label={item.status} variant={item.badgeVariant} />
                 </View>
 
-                <View className="flex-row items-center justify-between pt-3 border-t border-slate-100 mt-2">
-                  <View className="flex-row items-center gap-1.5">
-                    <Ionicons name="receipt-outline" size={16} color="#2563eb" />
-                    <Text className="text-xs font-semibold text-blue-600">
-                      {item.quotesCount > 0
-                        ? `${item.quotesCount} devis proposé(s)`
-                        : 'En attente d’artisans'}
-                    </Text>
-                  </View>
-
-                  <View className="flex-row items-center">
-                    <Text className="text-xs font-bold text-slate-700 mr-1">
-                      Voir détails
-                    </Text>
-                    <Ionicons name="chevron-forward" size={14} color="#64748b" />
-                  </View>
+                <View className="flex-row items-center justify-between pt-2.5 border-t border-slate-100 mt-1">
+                  <Text className="text-xs font-semibold text-blue-600">
+                    {item.quotesCount > 0
+                      ? `${item.quotesCount} devis reçu(s)`
+                      : 'En attente de devis'}
+                  </Text>
+                  <Text className="text-xs font-bold text-slate-700">
+                    Voir détails →
+                  </Text>
                 </View>
               </Card>
             </Pressable>
           ))}
-        </View>
-
-        <View className="mt-6">
-          <Button
-            title="Créer une nouvelle demande"
-            variant="outline"
-            onPress={() => router.push('/(client)/create-request')}
-            icon={<Ionicons name="add-circle-outline" size={20} color="#2563eb" />}
-          />
         </View>
       </ScrollView>
     </SafeAreaView>

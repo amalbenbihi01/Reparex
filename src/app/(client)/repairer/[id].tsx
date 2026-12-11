@@ -1,8 +1,10 @@
-import { View, Text, ScrollView, Pressable } from 'react-native';
+import { View, Text, ScrollView, Pressable, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Card, Header, Badge, Button } from '@/components/ui';
+
+const repairerAvatar = require('../../../../assets/images/repairer-avatar.jpg');
 
 export default function RepairerProfileScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -23,9 +25,9 @@ export default function RepairerProfileScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-slate-50">
+    <SafeAreaView style={{ flex: 1, backgroundColor: '#f8fafc' }}>
       <ScrollView
-        contentContainerClassName="p-5 pb-8"
+        contentContainerClassName="p-5 pb-12"
         showsVerticalScrollIndicator={false}
       >
         {/* Navigation retour */}
@@ -39,8 +41,22 @@ export default function RepairerProfileScreen() {
 
         {/* Fiche identité */}
         <Card className="items-center py-6 mb-4">
-          <View className="w-20 h-20 rounded-2xl bg-blue-100 items-center justify-center mb-3">
-            <Ionicons name="person" size={40} color="#2563eb" />
+          <View
+            style={{
+              width: 84,
+              height: 84,
+              borderRadius: 42,
+              borderColor: '#fde68a',
+              borderWidth: 2,
+              overflow: 'hidden',
+            }}
+            className="mb-3 bg-amber-50"
+          >
+            <Image
+              source={repairerAvatar}
+              style={{ width: '100%', height: '100%' }}
+              resizeMode="cover"
+            />
           </View>
           <View className="flex-row items-center gap-1.5">
             <Text className="text-xl font-extrabold text-slate-900">

@@ -19,23 +19,24 @@ export default function CreateRequestScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-slate-50">
+    <SafeAreaView edges={['top', 'bottom']} style={{ flex: 1, backgroundColor: '#f8fafc' }}>
       <ScrollView
-        contentContainerClassName="p-5 pb-8"
+        contentContainerClassName="p-5 pb-12"
         showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
       >
         {/* Retour & Titre */}
         <Pressable
           onPress={() => router.back()}
-          className="flex-row items-center mb-3"
+          className="flex-row items-center pt-1 mb-3"
         >
           <Ionicons name="arrow-back" size={22} color="#2563eb" />
           <Text className="text-sm font-semibold text-blue-600 ml-1">Fermer</Text>
         </Pressable>
 
         <Header
-          title="Créer une Demande"
-          subtitle="Décrivez votre panne pour recevoir des devis d'artisans vérifiés."
+          title="Nouvelle demande"
+          subtitle="Décrivez votre panne en quelques lignes."
         />
 
         <Card className="gap-4 my-2">
@@ -44,7 +45,7 @@ export default function CreateRequestScreen() {
             placeholder="Ex : Écran cassé iPhone 13, Fuite d’eau cuisine..."
             value={title}
             onChangeText={setTitle}
-            icon={<Ionicons name="construct-outline" size={20} color="#94a3b8" />}
+            icon={<Ionicons name="construct-outline" size={20} color="#64748b" />}
           />
 
           <Input
@@ -52,7 +53,7 @@ export default function CreateRequestScreen() {
             placeholder="Ex : Smartphones, Électroménager, Plomberie..."
             value={category}
             onChangeText={setCategory}
-            icon={<Ionicons name="grid-outline" size={20} color="#94a3b8" />}
+            icon={<Ionicons name="grid-outline" size={20} color="#64748b" />}
           />
 
           <Input
@@ -60,17 +61,17 @@ export default function CreateRequestScreen() {
             placeholder="Ex : Casablanca (Maârif, Gauthier, Ain Diab...)"
             value={city}
             onChangeText={setCity}
-            icon={<Ionicons name="location-outline" size={20} color="#94a3b8" />}
+            icon={<Ionicons name="location-outline" size={20} color="#64748b" />}
           />
 
           <Input
             label="Description détaillée"
-            placeholder="Expliquez les symptômes de la panne, la marque et le modèle..."
+            placeholder="Décrivez votre problème : symptômes de la panne, marque et modèle..."
             value={description}
             onChangeText={setDescription}
             multiline
-            numberOfLines={4}
-            className="h-24 pt-2 text-top"
+            numberOfLines={5}
+            className="min-h-32 text-base"
           />
 
           {/* Niveau d'urgence */}
